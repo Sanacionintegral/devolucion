@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Sanación 11.11 - Generador Premium de Clara</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@300;400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --oro: #d4af37;
+            --rosa-fondo: #fdf2f4; /* El fondo rosita solicitado */
+            --rosa-fuerte: #d81b60;
+            --texto: #5d4037;
+        }
+
+        body { font-family: 'Montserrat', sans-serif; background: #e0e0e0; padding: 20px; }
+
+        /* PANEL DE CONTROL (LO QUE VOS VES) */
+        .admin-panel {
+            max-width: 800px; background: white; padding: 30px;
+            border-radius: 20px; margin: auto; box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        label { display: block; font-weight: 600; margin: 10px 0 5px; color: var(--rosa-fuerte); font-size: 12px; text-transform: uppercase; }
+        input, textarea { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; }
+        .btn-magic {
+            grid-column: span 2; background: var(--rosa-fuerte); color: white; padding: 15px;
+            border: none; border-radius: 12px; font-weight: bold; cursor: pointer;
+            font-size: 16px; font-family: 'Cinzel'; margin-top: 20px;
+        }
+
+        /* DISEÑO PDF (LO QUE VE EL CLIENTE) */
+        #pdf-render-area { position: absolute; left: -9999px; width: 210mm; }
+        .pdf-page {
+            width: 210mm; height: 297mm; background: var(--rosa-fondo);
+            padding: 15mm; box-sizing: border-box; position: relative; overflow: hidden;
+        }
+
+        /* MARCA DE AGUA (LA FOTO DE LA CRUZ Y PÉNDULO) */
+        .watermark {
+            position: absolute; top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80%; opacity: 0.12; /* "Muy apenitas" como pediste */
+            z-index: 1; pointer-events: none;
+        }
+
+        /* BORDES DOBLES ORO */
+        .inner-border {
+            border: 4px double var(--oro); height: 100%; padding: 10mm;
+            box-sizing: border-box; position: relative; z-index: 2;
+            background: rgba(255, 255, 255, 0.4); /* Transparencia para ver el rosa y la marca */
+            display: flex; flex-direction: column;
+        }
+
+        .pdf-header { text-align: center; border-bottom: 1px solid var(--oro); padding-bottom: 10px; margin-bottom: 20px; }
+        .pdf-header h1 { font-family: 'Cinzel'; color: var(--rosa-fuerte); margin: 0; font-size: 28px; letter-spacing: 4px; }
+
+        .pdf-section-title {
+            font-family: 'Cinzel'; color: white; background: var(--rosa-fuerte);
+            margin: 15px 0 10px; font-size: 14px; padding: 8px; border-radius: 5px; text-align: center;
+        }
+
+        .pdf-text { font-size: 14px; line-height: 1.6; text-align: justify; z-index: 3; }
+        .photo-frame {
+            width: 100%; height: 60mm; border: 1px solid var(--oro);
+            margin: 10px 0; overflow: hidden; display: flex; align-items: center; justify-content: center; background: white;
+        }
+        .photo-frame img { max-width: 100%; max-height: 100%; object-fit: contain; }
+
+        .footer-sig {
