@@ -69,4 +69,82 @@
         }
         .photo-frame img { max-width: 100%; max-height: 100%; object-fit: contain; }
 
-        .footer-sig {
+        .footer-sig { text-align: center; margin-top: auto; border-top: 1px solid var(--oro); padding-top: 15px; }
+        .sig-name { font-family: 'Great Vibes', cursive; font-size: 42px; color: var(--rosa-fuerte); margin: 0; }
+    </style>
+</head>
+<body>
+
+<div class="admin-panel">
+    <h2 style="font-family: 'Cinzel'; text-align: center; color: var(--rosa-fuerte);">Reporte Premium Sanación 11.11</h2>
+    <div class="grid">
+        <div><label>Nombre Consultante</label><input id="nombre" value="Gloria Estefania Villalonga"></div>
+        <div><label>Fecha</label><input id="fecha" value="03/05/2026"></div>
+
+        <div style="grid-column: span 2;">
+            <label>Mensaje Evolutivo (Síntesis de la Sesión)</label>
+            <textarea id="mensaje" rows="6">Escribí acá lo que le salió en las cartas y el trabajo realizado...</textarea>
+        </div>
+
+        <div><label>Foto Cartas</label><input type="file" accept="image/*" onchange="loadImg(event, 'img1')"></div>
+        <div><label>Foto Sesión/Cruz</label><input type="file" accept="image/*" onchange="loadImg(event, 'img2')"></div>
+    </div>
+    <button class="btn-magic" onclick="renderPDF()">GENERAR PDF CON DISEÑO ROSA</button>
+</div>
+
+<div id="pdf-render-area">
+    <div class="pdf-page" id="hoja_premium">
+        <img class="watermark" src="https://i.ibb.co/LhbVpG5/ankh-pendulo-bg.png" alt="Sello de Agua">
+
+        <div class="inner-border">
+            <div class="pdf-header">
+                <h1>SANACIÓN 11.11</h1>
+                <p style="font-family: Montserrat; font-size: 12px; letter-spacing: 2px;">REPORTE DE ARMONIZACIÓN ENERGÉTICA</p>
+            </div>
+
+            <div class="pdf-text">
+                <p><strong>Consultante:</strong> <span id="p_nombre"></span></p>
+                <p><strong>Fecha:</strong> <span id="p_fecha"></span></p>
+
+                <div class="pdf-section-title">LECTURA EVOLUTIVA</div>
+                <div class="photo-frame"><img id="img1"></div>
+
+                <div class="pdf-section-title">SÍNTESIS DEL PROCESO</div>
+                <p id="p_mensaje" style="font-style: italic; background: rgba(255,255,255,0.4); padding: 15px; border-radius: 10px;"></p>
+
+                <div class="pdf-section-title">SELLADO VIBRATORIO (ANHK)</div>
+                <div class="photo-frame"><img id="img2"></div>
+            </div>
+
+            <div class="footer-sig">
+                <p class="sig-name">Clara</p>
+                <p style="font-size: 14px; font-weight: bold; color: var(--rosa-fuerte);">Sanación 11.11 | Mar del Plata</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function loadImg(e, id) {
+    const reader = new FileReader();
+    reader.onload = () => { document.getElementById(id).src = reader.result; }
+    reader.readAsDataURL(e.target.files[0]);
+}
+
+async function renderPDF() {
+    const { jsPDF } = window.jspdf;
+    const pdf = new jsPDF('p', 'mm', 'a4');
+
+    document.getElementById("p_nombre").innerText = document.getElementById("nombre").value;
+    document.getElementById("p_fecha").innerText = document.getElementById("fecha").value;
+    document.getElementById("p_mensaje").innerText = document.getElementById("mensaje").value;
+
+    const canvas = await html2canvas(document.getElementById("hoja_premium"), { scale: 2, useCORS: true });
+    const imgData = canvas.toDataURL('image/jpeg', 0.95);
+
+    pdf.addImage(imgData, 'JPEG', 0, 0, 210, 297);
+    pdf.save(`Sanacion1111_${document.getElementById("nombre").value}.pdf`);
+}
+</script>
+</body>
+</html>
